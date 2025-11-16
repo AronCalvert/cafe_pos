@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cafe POS</title>
+    <style>
+        body { font-family: sans-serif; margin: 3rem; text-align: center; }
+        button { font-size: 1.25rem; padding: 0.75rem 2rem; cursor: pointer; }
+        #error { color: #c00; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <h1>Welcome to Cafe POS</h1>
+    <p>Begin a new order to start adding items.</p>
+    <button id="start-order">Start Order</button>
+    <div id="error" role="alert"></div>
+
+    <script>
+        const startBtn = document.getElementById('start-order');
+        const errorBox = document.getElementById('error');
+
+        async function startOrder() {
+            errorBox.textContent = '';
+            startBtn.disabled = true;
+            try {
+                const resp = await fetch('/orders', { method: 'POST' });
+                if (!resp.ok) throw new Error('Order creation failed');
+                const data = await resp.json();
+                window.location.href = `/order.html?id=${encodeURIComponent(data.orderId)}`;
+            } catch (err) {
+                errorBox.textContent = err.message;
+            } finally {
+                startBtn.disabled = false;
+            }
+        }
+
+        startBtn.addEventListener('click', startOrder);
+    </script>
+</body>
+</html>

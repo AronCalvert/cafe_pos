@@ -1,0 +1,29 @@
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: cafepos-mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: cafepos
+      MYSQL_USER: cafepos
+      MYSQL_PASSWORD: cafepos_pw
+      MYSQL_ROOT_PASSWORD: root_pw
+    ports:
+      - "3306:3306"        # optional: exposes MySQL to your host for manual querying
+    volumes:
+      - db_data:/var/lib/mysql
+
+  app:
+    image: cafe-pos
+    container_name: cafepos-app
+    depends_on:
+      - db
+    environment:
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID}
+    ports:
+      - "8080:8080"        # app accessible on http://localhost:8080
+
+volumes:
+  db_data:

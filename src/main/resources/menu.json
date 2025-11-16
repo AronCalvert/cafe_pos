@@ -1,0 +1,12 @@
+[
+  { "code": "ESP", "id": "P-ESP", "name": "Espresso", "price": 2.50 },
+  { "code": "LAT", "id": "P-LAT", "name": "Latte", "price": 3.20 },
+  { "code": "CAP", "id": "P-CAP", "name": "Cappuccino", "price": 3.00 },
+  { "code": "AMR", "id": "P-AMR", "name": "Americano", "price": 2.80 },
+  { "code": "FLT", "id": "P-FLT", "name": "Flat White", "price": 3.30 },
+  { "code": "MOCH", "id": "P-MOCH", "name": "Mocha", "price": 3.75 },
+  { "code": "MCH", "id": "P-MCH", "name": "Macchiato", "price": 2.90 },
+  { "code": "CBR", "id": "P-CBR", "name": "Cold Brew", "price": 3.60 },
+  { "code": "CHA", "id": "P-CHA", "name": "Chai Latte", "price": 3.50 },
+  { "code": "HOTC", "id": "P-HOTC", "name": "Hot Chocolate", "price": 3.10 }
+]
